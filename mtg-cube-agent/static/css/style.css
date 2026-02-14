@@ -1,0 +1,162 @@
+/* Cubie - minimal styles */
+:root {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --accent: #e94560;
+  --text: #eaeaea;
+  --muted: #a0a0a0;
+  --font: "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+nav {
+  margin: 1.5rem 0;
+}
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 1rem;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+
+textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--surface);
+  border: 1px solid #2a2a4a;
+  border-radius: 6px;
+  color: var(--text);
+  resize: vertical;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+button:hover {
+  opacity: 0.9;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+input, select {
+  width: 100%;
+  max-width: 280px;
+  padding: 0.5rem;
+  font-size: 1rem;
+  background: var(--surface);
+  border: 1px solid #2a2a4a;
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.report-section {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.report-section h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+.suggestions-text {
+  white-space: pre-wrap;
+  font-size: 0.95rem;
+}
+
+.loading {
+  color: var(--muted);
+  margin: 1rem 0;
+}
+.error {
+  color: var(--accent);
+  margin: 1rem 0;
+}
+
+.card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.card-list li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #2a2a4a;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.card-list li:last-child {
+  border-bottom: none;
+}
+.card-list img {
+  width: 36px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.not-found {
+  color: var(--accent);
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.subtle {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+code {
+  font-size: 0.85em;
+  padding: 0.1em 0.35em;
+  background: #2a2a4a;
+  border-radius: 4px;
+}

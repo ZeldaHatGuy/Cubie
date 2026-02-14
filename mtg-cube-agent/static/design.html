@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design a cube – Cubie</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Design a cube</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/analyze.html">Analyze a list</a>
+    </nav>
+    <form id="design-form">
+      <div class="form-group">
+        <label for="size">Size</label>
+        <input type="number" id="size" value="360" min="1" max="2000" step="1">
+      </div>
+      <div class="form-group">
+        <label for="rarity">Rarity / format</label>
+        <select id="rarity">
+          <option value="any">Any</option>
+          <option value="pauper">Pauper (commons only)</option>
+          <option value="peasant">Peasant (commons + uncommons)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="release_year_min">Release year from (optional)</label>
+        <input type="number" id="release_year_min" placeholder="e.g. 2010" min="1990" max="2030">
+      </div>
+      <div class="form-group">
+        <label for="release_year_max">Release year to (optional)</label>
+        <input type="number" id="release_year_max" placeholder="e.g. 2020" min="1990" max="2030">
+      </div>
+      <div class="form-group">
+        <label for="format_legal">Format legality (optional)</label>
+        <select id="format_legal">
+          <option value="">—</option>
+          <option value="standard">Standard</option>
+          <option value="pioneer">Pioneer</option>
+          <option value="modern">Modern</option>
+          <option value="legacy">Legacy</option>
+          <option value="vintage">Vintage</option>
+          <option value="commander">Commander</option>
+        </select>
+      </div>
+      <button type="submit" id="generate-btn">Generate cube</button>
+    </form>
+    <div id="loading" class="loading" style="display:none;">Generating…</div>
+    <div id="error" class="error" style="display:none;"></div>
+    <div id="results" style="display:none;">
+      <div class="report-section">
+        <h3>Generated list (<span id="card-count">0</span> cards)</h3>
+        <ul id="card-list" class="card-list"></ul>
+      </div>
+      <button id="export-btn">Download CSV for Cube Cobra</button>
+    </div>
+  </div>
+  <script src="/js/design.js"></script>
+</body>
+</html>

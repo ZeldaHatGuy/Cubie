@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analyze list – Cubie</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Analyze a cube list</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/design.html">Design a cube</a>
+    </nav>
+    <div class="form-group">
+      <label for="list">Paste your cube list (one card per line or CSV)</label>
+      <textarea id="list" placeholder="Lightning Bolt&#10;Counterspell&#10;Serra Angel&#10;..."></textarea>
+    </div>
+    <label>
+      <input type="checkbox" id="suggestions" checked> Include AI suggestions (cuts/adds/swaps)
+    </label>
+    <span class="subtle" style="display:block; margin-top:0.25rem;">Requires your own OpenAI API key. Set <code>OPENAI_API_KEY</code> in the server environment (e.g. in a <code>.env</code> file).</span>
+    <br>
+    <button id="analyze-btn">Analyze</button>
+    <div id="loading" class="loading" style="display:none;">Analyzing…</div>
+    <div id="error" class="error" style="display:none;"></div>
+    <div id="results" style="display:none;">
+      <div class="report-section">
+        <h3>Summary</h3>
+        <p id="summary" class="subtle"></p>
+      </div>
+      <div class="report-section">
+        <h3>Suggestions</h3>
+        <div id="suggestions-text" class="suggestions-text"></div>
+      </div>
+      <div class="report-section">
+        <h3>Cards (<span id="card-count">0</span>)</h3>
+        <ul id="card-list" class="card-list"></ul>
+        <p id="not-found" class="not-found" style="display:none;"></p>
+      </div>
+      <button id="export-btn">Export CSV for Cube Cobra</button>
+    </div>
+  </div>
+  <script src="/js/analyze.js"></script>
+</body>
+</html>

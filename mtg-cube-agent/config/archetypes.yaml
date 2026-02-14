@@ -1,0 +1,144 @@
+# Cube archetypes the agent recognizes for analysis and design.
+# Used for: tagging cards, counting support, slot-filling in design, and LLM prompts.
+# Each archetype has: id, name, short description, typical color pairs, and
+# oracle/keyword hints for enablers and payoffs (for tagging or Scryfall o: queries).
+
+archetypes:
+  - id: aggro_wx
+    name: White-based aggro
+    description: Low-curve aggressive creatures, combat tricks, anthems. Wins by attacking early.
+    color_pairs: [WU, WR, WG, WB]
+    enabler_keywords: []  # Low CMC, combat; use curve/type heuristics
+    payoff_keywords: [o:first strike, o:double strike, o:lifelink, o:exalted, o:anthem]
+
+  - id: aggro_rx
+    name: Red-based aggro
+    description: Fast creatures, burn, reach. Closes games with direct damage.
+    color_pairs: [WR, RU, RB, RG]
+    enabler_keywords: [o:haste, o:raid, o:menace]
+    payoff_keywords: [o:direct damage, o:deal damage, o:ping]
+
+  - id: midrange_goodstuff
+    name: Midrange goodstuff
+    description: Efficient creatures and value spells; no single synergy, just card quality.
+    color_pairs: [WU, WB, WR, WG, UB, UR, BR, BG, RG, GU]
+    enabler_keywords: []
+    payoff_keywords: [o:enters the battlefield, o:draw a card, o:value]
+
+  - id: control_draw_go
+    name: Control (draw-go)
+    description: Counterspells, instant-speed interaction, card draw. Wins with few finishers.
+    color_pairs: [WU, UB, UR]
+    enabler_keywords: [t:instant, o:counter target, o:draw]
+    payoff_keywords: [o:counter, o:draw two, o:flash]
+
+  - id: control_tap_out
+    name: Control (tap-out)
+    description: Sorcery-speed removal, sweepers, planeswalkers, big finishers.
+    color_pairs: [WU, WB, UB]
+    enabler_keywords: [o:destroy target, o:exile target, o:wrath]
+    payoff_keywords: [t:planeswalker, o:destroy all]
+
+  - id: reanimator
+    name: Reanimator
+    description: Put big creatures from graveyard onto battlefield. Enablers discard/mill; payoffs are reanimation spells and targets.
+    color_pairs: [UB, WB, BR]
+    enabler_keywords: [o:discard, o:mill, o:put.*graveyard, o:enters.*graveyard]
+    payoff_keywords: [o:from.*graveyard.*battlefield, o:return.*from.*graveyard, o:reanimate]
+
+  - id: spells_matter
+    name: Spells matter / Prowess
+    description: Noncreature spells trigger bonuses; prowess, magecraft, cast triggers.
+    color_pairs: [UR, UBR]
+    enabler_keywords: [o:prowess, o:magecraft, o:whenever you cast]
+    payoff_keywords: [o:instant or sorcery, o:spell you control]
+
+  - id: tokens_go_wide
+    name: Tokens / go-wide
+    description: Create multiple creatures; anthems and sacrifice outlets for payoff.
+    color_pairs: [GW, WR, WB, RG]
+    enabler_keywords: [o:create.*token, o:token creature, o:populate]
+    payoff_keywords: [o:anthem, o:creatures you control get, o:sacrifice a creature]
+
+  - id: counters_plus_one
+    name: +1/+1 counters
+    description: Add +1/+1 counters; proliferate or support cards that care about counters.
+    color_pairs: [GW, GU, WUG, Abzan]
+    enabler_keywords: [o:put a +1/+1 counter, o:proliferate, o:counters on]
+    payoff_keywords: [o:counter on, o:number of counters]
+
+  - id: artifacts
+    name: Artifact synergies
+    description: Artifact creatures, equipment, mana rocks; affinity or “artifacts matter” payoffs.
+    color_pairs: [WU, UB, UR, colorless]
+    enabler_keywords: [t:artifact, o:artifact creature, o:equipment]
+    payoff_keywords: [o:affinity, o:artifact you control, o:equipped]
+
+  - id: graveyard_value
+    name: Graveyard value
+    description: Use graveyard as resource: flashback, jump-start, escape, recursion (not full reanimator).
+    color_pairs: [UB, BG, UG]
+    enabler_keywords: [o:flashback, o:jump-start, o:escape, o:dredge]
+    payoff_keywords: [o:flashback, o:from your graveyard]
+
+  - id: ramp_big_mana
+    name: Ramp / big mana
+    description: Extra mana (dorks, rocks, land ramp); spend on large spells or X spells.
+    color_pairs: [G, GU, GR, GW]
+    enabler_keywords: [o:add.*mana, o:additional mana, o:search.*land]
+    payoff_keywords: [o:mana value 7, o:cmc 6, mv>=6]
+
+  - id: blink_flicker
+    name: Blink / flicker
+    description: Exile and return permanents for ETB value. Repeatable blinks are payoffs.
+    color_pairs: [WU, UW]
+    enabler_keywords: [o:exile.*return, o:blink, o:flicker, o:enters the battlefield]
+    payoff_keywords: [o:when.*enters the battlefield, o:leave the battlefield]
+
+  - id: sacrifice
+    name: Sacrifice
+    description: Sacrifice creatures for value; aristocrats, tokens-in for triggers.
+    color_pairs: [WB, BR, BG]
+    enabler_keywords: [o:sacrifice a creature, o:whenever.*dies]
+    payoff_keywords: [o:whenever you sacrifice, o:dies, o:blood artist]
+
+  - id: tribal_elves
+    name: Tribal (Elves)
+    description: Elf creatures and lords; mana dorks and finishers.
+    color_pairs: [G, GW, GB]
+    enabler_keywords: [t:elf, o:elf]
+    payoff_keywords: [o:elf gets, o:elves you control]
+
+  - id: tribal_goblins
+    name: Tribal (Goblins)
+    description: Goblin creatures and lords; aggressive or combo.
+    color_pairs: [R, WR, RB]
+    enabler_keywords: [t:goblin, o:goblin]
+    payoff_keywords: [o:goblin gets, o:goblins you control]
+
+  - id: tribal_humans
+    name: Tribal (Humans)
+    description: Human creatures and lords; often white-based.
+    color_pairs: [W, WR, WU, WG]
+    enabler_keywords: [t:human, o:human]
+    payoff_keywords: [o:human gets, o:humans you control]
+
+  - id: tribal_zombies
+    name: Tribal (Zombies)
+    description: Zombie creatures and recursion.
+    color_pairs: [UB, WB, BR]
+    enabler_keywords: [t:zombie, o:zombie]
+    payoff_keywords: [o:zombie gets, o:zombies you control]
+
+  - id: tribal_wizards
+    name: Tribal (Wizards)
+    description: Wizard creatures; often spell-focused or ETB value.
+    color_pairs: [UR, UB, U]
+    enabler_keywords: [t:wizard, o:wizard]
+    payoff_keywords: [o:wizard you control, o:whenever you cast]
+
+# Optional: short labels for UI and prompts
+archetype_groups:
+  aggro: [aggro_wx, aggro_rx]
+  control: [control_draw_go, control_tap_out]
+  tribal: [tribal_elves, tribal_goblins, tribal_humans, tribal_zombies, tribal_wizards]

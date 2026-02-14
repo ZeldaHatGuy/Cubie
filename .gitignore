@@ -1,0 +1,13 @@
+# Cubie
+.venv/
+venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.scryfall_cache/
+*.egg-info/
+dist/
+build/

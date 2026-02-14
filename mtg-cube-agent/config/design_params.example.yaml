@@ -1,0 +1,9 @@
+# Example design parameters for the CLI. Use with: python -m src.cli design --config config/design_params.example.yaml
+# CLI flags override these values.
+
+size: 360
+rarity: pauper
+# release_year_min: 2010
+# release_year_max: 2020
+# format_legal: modern
+# seed: 42
